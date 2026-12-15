@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>課題・提出物マネージャー</title>
   <link rel="manifest" href="./manifest.json">
-  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="課題管理">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,7 +18,6 @@
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
     }
-    /* スクロールバー非表示 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -30,7 +29,6 @@
 </head>
 <body class="bg-slate-50 text-slate-800 pb-24">
 
-  <!-- ヘッダー -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
@@ -45,7 +43,6 @@
       </div>
     </div>
 
-    <!-- 緊急アラートバナー（未提出で期限間近・超過のもの） -->
     <div id="urgentBanner" class="hidden bg-rose-600 text-white text-xs px-4 py-2 font-medium">
       <div class="max-w-4xl mx-auto flex items-center justify-between">
         <span id="urgentText">⚠️ 期限が迫っている課題があります！</span>
@@ -56,28 +53,23 @@
 
   <main class="max-w-4xl mx-auto px-4 pt-4 space-y-6">
 
-    <!-- 3秒クイック登録フォーム -->
     <section class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
       <div class="flex items-center justify-between mb-2">
         <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider">⚡ 3秒クイック登録</h2>
         <span class="text-xs text-slate-400">教科タップ → 内容入力 → 追加</span>
       </div>
 
-      <!-- 教科選択ボタン -->
-      <div id="subjectButtons" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2">
-        <!-- JSで生成 -->
-      </div>
+      <div id="subjectButtons" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2"></div>
 
-      <!-- 入力行 -->
       <div class="flex flex-col sm:flex-row gap-2">
-        <input type="text" id="taskTitle" placeholder="例：ロイロ ワークP.12〜15 / プリント" 
+        <input type="text" id="taskTitle" placeholder="例：ロイロ ワークP.12〜15 / プリント"
           class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
           onkeypress="if(event.key==='Enter') addTask()">
-        
+
         <div class="flex gap-2">
-          <input type="datetime-local" id="taskDue" 
+          <input type="datetime-local" id="taskDue"
             class="bg-slate-100 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          
+
           <button type="button" onclick="setTomorrowMorning()" title="翌朝8:30（ロイロ定番）にセット"
             class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold px-2.5 py-2 rounded-xl whitespace-nowrap transition">
             翌朝8:30
@@ -85,7 +77,6 @@
         </div>
       </div>
 
-      <!-- アクション行（写真・通知タイミング・追加ボタン） -->
       <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2 border-t border-slate-100">
         <div class="flex items-center gap-2">
           <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium px-3 py-2 rounded-xl flex items-center gap-1.5 transition">
@@ -95,16 +86,14 @@
           <span id="photoPreviewName" class="text-xs text-blue-600 font-medium hidden">画像選択済</span>
         </div>
 
-        <button onclick="addTask()" 
+        <button onclick="addTask()"
           class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-sm px-6 py-2 rounded-xl shadow-sm transition ml-auto">
           ＋ 追加する
         </button>
       </div>
     </section>
 
-    <!-- カレンダーセクション -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <!-- カレンダーヘッダー -->
       <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50/50">
         <div class="flex items-center gap-2">
           <button onclick="changeMonth(-1)" class="p-1.5 hover:bg-slate-200 rounded-lg text-slate-600 font-bold">◀</button>
@@ -116,7 +105,6 @@
         </button>
       </div>
 
-      <!-- 曜日ヘッダー -->
       <div class="calendar-grid border-b border-slate-200 bg-slate-50 text-center text-xs font-bold py-2">
         <div class="text-rose-500">日</div>
         <div class="text-slate-600">月</div>
@@ -127,40 +115,29 @@
         <div class="text-blue-500">土</div>
       </div>
 
-      <!-- カレンダー本体 -->
-      <div id="calendarDays" class="calendar-grid divide-x divide-y divide-slate-100">
-        <!-- JSで生成 -->
-      </div>
+      <div id="calendarDays" class="calendar-grid divide-x divide-y divide-slate-100"></div>
     </section>
 
-    <!-- 選択した日の課題リスト ＆ 未提出一覧 -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <!-- 選択日の課題 -->
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
         <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
           <h3 id="selectedDateTitle" class="font-bold text-sm text-slate-800">📅 選択日の提出物</h3>
           <span id="selectedDateCount" class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-bold">0件</span>
         </div>
-        <div id="selectedDateTasks" class="space-y-2.5">
-          <!-- JSで生成 -->
-        </div>
+        <div id="selectedDateTasks" class="space-y-2.5"></div>
       </div>
 
-      <!-- すべての未提出課題（期限順） -->
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
         <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
           <h3 class="font-bold text-sm text-rose-600">🔥 未提出リスト（期限順）</h3>
           <span id="pendingCount" class="text-xs bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full font-bold">0件</span>
         </div>
-        <div id="pendingTasksList" class="space-y-2.5 max-h-[400px] overflow-y-auto">
-          <!-- JSで生成 -->
-        </div>
+        <div id="pendingTasksList" class="space-y-2.5 max-h-[400px] overflow-y-auto"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- 画像拡大モーダル -->
   <div id="imageModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4" onclick="closeImageModal()">
     <div class="max-w-2xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
       <div class="p-3 border-b flex justify-between items-center">
@@ -173,15 +150,11 @@
     </div>
   </div>
 
-  <!-- Firebase SDK (Compat版で単一HTMLから扱いやすく構成) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 
   <script>
-    // ==========================================
-    // 1. Firebase 初期設定（あなたの環境値を組み込み済み）
-    // ==========================================
     const firebaseConfig = {
       apiKey: "AIzaSyAFUWr0LuCCzMWQplhDEBx2vs8PRDYHlxI",
       authDomain: "kadai-kakunin.firebaseapp.com",
@@ -203,9 +176,6 @@
       console.warn("このブラウザ環境ではFCMがサポートされていない可能性があります:", e);
     }
 
-    // ==========================================
-    // 2. アプリ状態管理・教科定義
-    // ==========================================
     const SUBJECTS = [
       { name: "国語", color: "bg-rose-100 text-rose-700 border-rose-200", badge: "bg-rose-500" },
       { name: "数学", color: "bg-blue-100 text-blue-700 border-blue-200", badge: "bg-blue-500" },
@@ -222,13 +192,10 @@
     let selectedSubject = "国語";
     let tasks = [];
     let currentYear = new Date().getFullYear();
-    let currentMonth = new Date().getMonth(); // 0-11
+    let currentMonth = new Date().getMonth();
     let selectedDateStr = formatDateYMD(new Date());
     let pendingPhotoBase64 = null;
 
-    // ==========================================
-    // 3. 初期化処理
-    // ==========================================
     window.addEventListener("DOMContentLoaded", () => {
       renderSubjectButtons();
       setTomorrowMorning();
@@ -236,7 +203,6 @@
       subscribeFirestore();
       checkNotificationStatus();
 
-      // Service Worker 登録（バックグラウンド通知用）
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./firebase-messaging-sw.js")
           .then((reg) => console.log("Service Worker 登録完了:", reg.scope))
@@ -244,9 +210,25 @@
       }
     });
 
-    // ==========================================
-    // 4. Firestore リアルタイム同期
-    // ==========================================
+    // 画面表示中（フォアグラウンド）のFCM受信処理
+    if (messaging) {
+      messaging.onMessage((payload) => {
+        const title = payload.notification?.title || payload.data?.title || '提出期限のお知らせ';
+        const body = payload.notification?.body || payload.data?.body || '未提出の課題があります。';
+
+        if (Notification.permission === "granted" && navigator.serviceWorker?.controller) {
+          navigator.serviceWorker.ready.then((reg) => {
+            reg.showNotification(title, {
+              body: body,
+              data: { url: payload.data?.url || 'https://kadai-kakunin.onrender.com/' }
+            });
+          });
+        } else {
+          alert(`【${title}】\n${body}`);
+        }
+      });
+    }
+
     function subscribeFirestore() {
       const statusEl = document.getElementById("syncStatus");
       db.collection("submissions")
@@ -258,7 +240,7 @@
           });
           statusEl.textContent = "☁️ 同期済";
           statusEl.className = "text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold";
-          
+
           renderCalendar();
           renderSelectedDateTasks();
           renderPendingTasks();
@@ -270,9 +252,6 @@
         });
     }
 
-    // ==========================================
-    // 5. FCM プッシュ通知設定
-    // ==========================================
     function checkNotificationStatus() {
       const btn = document.getElementById("notifyBtn");
       if (!("Notification" in window)) {
@@ -302,7 +281,6 @@
           });
 
           if (token) {
-            // Firestoreに端末トークンを保存（自動通知送信スクリプトから参照する用）
             await db.collection("fcm_tokens").doc(token).set({
               token: token,
               updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -320,9 +298,6 @@
       }
     }
 
-    // ==========================================
-    // 6. タスク追加・更新・削除
-    // ==========================================
     function renderSubjectButtons() {
       const container = document.getElementById("subjectButtons");
       container.innerHTML = SUBJECTS.map(sub => {
@@ -330,8 +305,8 @@
         return `
           <button type="button" onclick="selectSubject('${sub.name}')"
             class="px-3 py-1.5 rounded-xl text-xs font-bold border transition shrink-0 ${
-              isSelected 
-                ? "bg-slate-800 text-white border-slate-800 shadow-sm scale-105" 
+              isSelected
+                ? "bg-slate-800 text-white border-slate-800 shadow-sm scale-105"
                 : sub.color + " opacity-80 hover:opacity-100"
             }">
             ${sub.name}
@@ -346,7 +321,6 @@
       document.getElementById("taskTitle").focus();
     }
 
-    // ロイロノート定番「翌朝 8:30」をワンタップセット
     function setTomorrowMorning() {
       const d = new Date();
       d.setDate(d.getDate() + 1);
@@ -356,7 +330,6 @@
       document.getElementById("taskDue").value = `${yyyy}-${mm}-${dd}T08:30`;
     }
 
-    // 黒板・プリント写真の圧縮処理（Firestore容量節約のため横幅800pxにリサイズ）
     function handlePhotoSelect(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -404,7 +377,6 @@
         return;
       }
 
-      // 通知予定時刻の計算（前日20:00 と 当日7:00）
       const dueObj = new Date(dueDate);
       const prevEvening = new Date(dueObj);
       prevEvening.setDate(prevEvening.getDate() - 1);
@@ -418,7 +390,7 @@
         title: title,
         dueDate: dueDate,
         completed: false,
-        highQuality: false, // 丁寧仕上げチェック（主体性対策）
+        highQuality: false,
         photo: pendingPhotoBase64 || null,
         notifyPrevEvening: prevEvening.toISOString(),
         notifySameMorning: sameMorning.toISOString(),
@@ -427,13 +399,11 @@
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       };
 
-      // フォームリセット
       titleInput.value = "";
       pendingPhotoBase64 = null;
       document.getElementById("photoInput").value = "";
       document.getElementById("photoPreviewName").classList.add("hidden");
 
-      // 選択日付を登録した課題の日に移動
       selectedDateStr = dueDate.split("T")[0];
 
       try {
@@ -473,9 +443,6 @@
       }
     }
 
-    // ==========================================
-    // 7. カレンダー描画
-    // ==========================================
     function changeMonth(delta) {
       currentMonth += delta;
       if (currentMonth < 0) {
@@ -512,12 +479,10 @@
       const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
       const todayStr = formatDateYMD(new Date());
 
-      // 前月の空白セル
       for (let i = 0; i < firstDay; i++) {
         container.innerHTML += `<div class="min-h-[75px] sm:min-h-[90px] bg-slate-50/60"></div>`;
       }
 
-      // 日付セル
       for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
         const dayTasks = tasks.filter(t => t.dueDate && t.dueDate.startsWith(dateStr));
@@ -535,7 +500,7 @@
         }).join("");
 
         container.innerHTML += `
-          <div onclick="selectDate('${dateStr}')" 
+          <div onclick="selectDate('${dateStr}')"
             class="min-h-[75px] sm:min-h-[90px] p-1 cursor-pointer transition flex flex-col gap-0.5 ${
               isSelected ? "bg-blue-50/90 ring-2 ring-inset ring-blue-500" : "hover:bg-slate-50 bg-white"
             }">
@@ -553,9 +518,6 @@
       }
     }
 
-    // ==========================================
-    // 8. タスクリスト描画
-    // ==========================================
     function renderSelectedDateTasks() {
       const [y, m, d] = selectedDateStr.split("-");
       document.getElementById("selectedDateTitle").textContent = `📅 ${Number(m)}月${Number(d)}日の提出物`;
@@ -596,16 +558,16 @@
 
       return `
         <div class="p-3 rounded-xl border transition ${
-          t.completed 
-            ? "bg-slate-50 border-slate-200 opacity-60" 
-            : isOverdue 
-              ? "bg-rose-50/60 border-rose-300" 
+          t.completed
+            ? "bg-slate-50 border-slate-200 opacity-60"
+            : isOverdue
+              ? "bg-rose-50/60 border-rose-300"
               : "bg-white border-slate-200 shadow-xs"
         }">
           <div class="flex items-start gap-2.5">
             <input type="checkbox" ${t.completed ? "checked" : ""} onchange="toggleComplete('${t.id}', ${t.completed})"
               class="mt-1 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer">
-            
+
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap mb-1">
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${subObj.color}">${t.subject}</span>
@@ -613,17 +575,16 @@
                   ${isOverdue ? "⚠️ 期限超過 " : "⏰ "}${dateLabel}
                 </span>
               </div>
-              
+
               <p class="text-sm font-bold text-slate-800 break-words ${t.completed ? "line-through text-slate-400" : ""}">
                 ${escapeHtml(t.title)}
               </p>
 
-              <!-- 丁寧仕上げバッジ ＆ 写真ボタン -->
               <div class="flex items-center gap-2 mt-2">
                 <button type="button" onclick="toggleHighQuality('${t.id}', ${t.highQuality})"
                   class="text-[11px] px-2 py-0.5 rounded-md border font-medium transition ${
-                    t.highQuality 
-                      ? "bg-amber-100 text-amber-800 border-amber-300 font-bold" 
+                    t.highQuality
+                      ? "bg-amber-100 text-amber-800 border-amber-300 font-bold"
                       : "bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100"
                   }">
                   ${t.highQuality ? "★ 丁寧仕上げ済" : "☆ 振り返り・見直し"}
@@ -646,21 +607,18 @@
       `;
     }
 
-    // ==========================================
-    // 9. アラート判定・ユーティリティ
-    // ==========================================
     function checkUrgentTasks() {
       const now = new Date();
       const urgent = tasks.filter(t => {
         if (t.completed) return false;
         const due = new Date(t.dueDate);
         const diffHours = (due - now) / (1000 * 60 * 60);
-        return diffHours <= 15; // 15時間以内（前日夕方〜当日朝）または超過
+        return diffHours <= 15;
       });
 
       const banner = document.getElementById("urgentBanner");
       if (urgent.length > 0) {
-        document.getElementById("urgentText").textContent = 
+        document.getElementById("urgentText").textContent =
           `⚠️ 期限間近・超過の課題が ${urgent.length} 件あります！（${urgent[0].subject}: ${urgent[0].title} など）`;
         banner.classList.remove("hidden");
       } else {
