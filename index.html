@@ -424,7 +424,7 @@
       }
     }
 
-    async function toggleHighQuality(id, currentStatus) {
+    async function toggleReadyStatus(id, currentStatus) {
       try {
         await db.collection("submissions").doc(id).update({
           highQuality: !currentStatus
@@ -492,9 +492,10 @@
         const badgesHtml = dayTasks.map(t => {
           const subObj = SUBJECTS.find(s => s.name === t.subject) || SUBJECTS[9];
           const doneStyle = t.completed ? "opacity-40 line-through" : "font-bold shadow-xs";
+          const readyPrefix = (!t.completed && t.highQuality) ? "📦" : "";
           return `
             <div class="text-[10px] leading-tight px-1 py-0.5 rounded truncate text-white ${subObj.badge} ${doneStyle}">
-              ${t.subject}: ${escapeHtml(t.title)}
+              ${readyPrefix}${t.subject}: ${escapeHtml(t.title)}
             </div>
           `;
         }).join("");
@@ -562,7 +563,9 @@
             ? "bg-slate-50 border-slate-200 opacity-60"
             : isOverdue
               ? "bg-rose-50/60 border-rose-300"
-              : "bg-white border-slate-200 shadow-xs"
+              : t.highQuality
+                ? "bg-emerald-50/40 border-emerald-200 shadow-xs"
+                : "bg-white border-slate-200 shadow-xs"
         }">
           <div class="flex items-start gap-2.5">
             <input type="checkbox" ${t.completed ? "checked" : ""} onchange="toggleComplete('${t.id}', ${t.completed})"
@@ -580,14 +583,14 @@
                 ${escapeHtml(t.title)}
               </p>
 
-              <div class="flex items-center gap-2 mt-2">
-                <button type="button" onclick="toggleHighQuality('${t.id}', ${t.highQuality})"
-                  class="text-[11px] px-2 py-0.5 rounded-md border font-medium transition ${
+              <div class="flex items-center gap-2 mt-2 flex-wrap">
+                <button type="button" onclick="toggleReadyStatus('${t.id}', ${t.highQuality})"
+                  class="text-[11px] px-2.5 py-0.5 rounded-md border font-medium transition ${
                     t.highQuality
-                      ? "bg-amber-100 text-amber-800 border-amber-300 font-bold"
-                      : "bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100"
+                      ? "bg-emerald-100 text-emerald-800 border-emerald-300 font-bold"
+                      : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100"
                   }">
-                  ${t.highQuality ? "★ 丁寧仕上げ済" : "☆ 振り返り・見直し"}
+                  ${t.highQuality ? "📦 用意完了（提出まだ）" : "☆ 用意まだ"}
                 </button>
 
                 ${t.photo ? `
